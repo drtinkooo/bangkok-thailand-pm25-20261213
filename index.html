@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PM2.5 Thailand – 13 Dec 2026 08:00 | แผนที่ฝุ่น PM2.5</title>
+  <link rel="stylesheet" href="lib/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="panel">
+    <header>
+      <h1>PM2.5 · ประเทศไทย<small>Thailand PM2.5 Web Map</small></h1>
+      <p class="stamp">13 ธ.ค. 2569 / 13 Dec 2026 · 08:00 · source: GISTDA “เช็คฝุ่น”</p>
+    </header>
+
+    <section class="cards">
+      <div class="card"><b>38</b><span>provinces at orange level<br>จังหวัดระดับสีส้ม</span></div>
+      <div class="card"><b>50/50</b><span>Bangkok districts orange<br>ทุกเขต กทม. สีส้ม</span></div>
+      <div class="card"><b id="maxVal">–</b><span id="maxLbl">highest</span></div>
+    </section>
+
+    <section class="ctl">
+      <div class="seg" id="levelSeg">
+        <button data-level="province" class="on">Provinces / จังหวัด</button>
+        <button data-level="district">Bangkok / เขต กทม.</button>
+      </div>
+      <div class="seg" id="modeSeg">
+        <button data-mode="ramp" class="on">Intensity / ความเข้ม</button>
+        <button data-mode="aqi">AQI class / ระดับ</button>
+      </div>
+    </section>
+
+    <section id="legend"></section>
+
+    <section class="rank">
+      <h2 id="rankTitle">Ranking</h2>
+      <ol id="rankList"></ol>
+    </section>
+
+    <footer>
+      <p><b>Data notes.</b> Values (µg/m³, average) are transcribed from the supplied app screenshots: the 14 highest provinces and all 50 Bangkok districts. Other provinces are shown grey because no value was provided (the post says 38 provinces are orange). The 3-hour forecast indicates levels will likely stay high in many areas.</p>
+      <p>Boundaries: <a href="https://github.com/chingchai/OpenGISData-Thailand" target="_blank" rel="noopener">OpenGISData-Thailand</a> (CC BY 4.0). Basemap © OpenStreetMap contributors. Thai AQI classes for PM2.5 (24h): 0–15, 15.1–25, 25.1–37.5, 37.6–75, &gt;75.</p>
+    </footer>
+  </aside>
+
+  <main id="map"></main>
+  <button id="toggle" aria-label="Toggle panel">☰</button>
+
+  <script src="lib/leaflet.js"></script>
+  <script src="data/pm25-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
